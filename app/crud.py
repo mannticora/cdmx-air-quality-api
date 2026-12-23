@@ -29,6 +29,12 @@ def get_measurements(
     if end:
         query = query.filter(models.Measurement.timestamp <= end)
 
+    # Las más recientes primero; el id desempata para que la paginación sea estable
+    query = query.order_by(
+        models.Measurement.timestamp.desc(),
+        models.Measurement.id.desc()
+    )
+
     # Aplica paginación
     offset = (page - 1) * limit
     return query.offset(offset).limit(limit).all()

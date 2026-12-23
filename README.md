@@ -15,7 +15,7 @@ Designed for environmental monitoring systems, research dashboards, and public h
 - 🗺️ Filter by geographic zone (Norte, Sur, Centro, Oriente, Poniente)
 - ⚡ Fast async responses with FastAPI
 - 🐳 Fully containerized with Docker & Docker Compose
-- ☁️ 
+- ☁️ Deployed first on Azure App Service, then on Railway
 
 ---
 
@@ -26,9 +26,9 @@ Designed for environmental monitoring systems, research dashboards, and public h
 | Language     | Python 3.11             |
 | Framework    | FastAPI                 |
 | ORM          | SQLAlchemy              |
-| Database     | PostgreSQL              |
+| Database     | MySQL                   |
 | Container    | Docker + Docker Compose |
-| Cloud        | Azure App Service       |
+| Cloud        | Azure App Service, then Railway |
 | Docs         | Swagger UI (built-in)   |
 | Version Control | Git + GitHub         |
 
@@ -39,7 +39,7 @@ Designed for environmental monitoring systems, research dashboards, and public h
 | Method | Endpoint                        | Description                          |
 |--------|---------------------------------|--------------------------------------|
 | GET    | `/`                             | Health check                         |
-| GET    | `/measurements`                 | List all measurements                |
+| GET    | `/measurements`                 | List measurements, newest first      |
 | GET    | `/measurements/{id}`            | Get measurement by ID                |
 | POST   | `/measurements`                 | Create a new measurement             |
 | GET    | `/measurements/zone/{zone}`     | Filter measurements by zone          |
@@ -74,10 +74,13 @@ cd cdmx-air-quality-api
 docker compose up --build
 ```
 
-## 🔗 Live Demo
+## ☁️ Deployment History
 
-- **API + Swagger UI:** https://cdmx-air-quality-api-production.up.railway.app/docs
-- **Dashboard React:** https://gracious-radiance-production.up.railway.app
+1. **Azure App Service:** first deployment, with Azure student credits
+2. **Railway:** second deployment. The service is currently paused, so there is no live demo
+3. **AWS:** planned
+
+[EcoSense AI API](https://github.com/mannticora/ecosense-ai-api) uses this API as its data source.
 
 ---
 
