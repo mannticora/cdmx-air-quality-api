@@ -80,3 +80,20 @@ def test_get_stats_by_zone():
     response = client.get("/stats/by-zone")
     assert response.status_code == 200
     assert isinstance(response.json(), list)
+
+def test_get_measurements_newest_first():
+    # La medición más reciente sale primero, aunque se haya guardado antes
+    for day in ("03", "01", "02"):
+        client.post("/measurements/", json={
+            "station": "Order Test",
+            "zone": "Centro",
+            "pollutant": "o3",
+            "value": 40.0,
+            "unit": "ppb",
+            "timestamp": f"2024-01-{day}T10:00:00"
+        })
+    response = client.get("/measurements/", params={"station": "Order Test", "limit": 3})
+    assert response.status_code == 200
+    timestamps = [m["timestamp"] for m in response.json()]
+    assert len(timestamps) == 3
+    assert timestamps == sorted(timestamps, reverse=True)
